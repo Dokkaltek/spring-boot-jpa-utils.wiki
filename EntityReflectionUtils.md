@@ -12,7 +12,8 @@ You can get the field of an object by passing the name of the field to get.
 
 ``` java
 // Here we initialize an object with a "name" field, and pass it a sample value
-TestEntity entity = new TestEntity("sampleNameField");
+TestEntity entity = new TestEntity();
+entity.setName("sampleNameField");
 
 // Here we get the value of the field "name", which should be "sampleNameField"
 String entityName = EntityReflectionUtils.getField(entity, "name");
