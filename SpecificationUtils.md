@@ -154,3 +154,24 @@ spec = SpecificationUtils.matchStringLikeCaseInsensitive("example", "description
 spec = SpecificationUtils.matchStringRawNotLikeCaseInsensitive("example", "description");
 spec = SpecificationUtils.matchStringNotLikeCaseInsensitive("example", "description");
 ```
+
+## Create easily chainable specifications
+
+You can create empty specifications so that you can chain others to it:
+
+``` java
+Specification<TestEntity> spec = SpecificationUtils.createEmptySpec();
+...
+Specification<TestEntity> otherSpec = spec.and(yetAnotherSpec).and(yesThisIsAnotherOne);
+```
+
+You can also use the methods to join multiple specifications if you don't want to be calculating if each of the specifications will be null.
+
+
+``` java
+// These will join all specifications using "and", but only those that are not null. If all of them were null it will return null.
+Specification<TestEntity> spec = SpecificationUtils.joinSpecsUsingAnd(someSpec, () -> null, () -> anActualValidSpecification);
+
+// The same but for "or"
+spec = SpecificationUtils.joinSpecsUsingOr(someSpec, () -> null, () -> anActualValidSpecification);
+```
